@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+export async function getStaticPaths() {
+  const lista = await getCollection('articulos');
+  return lista.map((a) => ({ params: { id: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const { Content } = await render(a);
+const fecha = a.data.fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base titulo={a.data.titulo} descripcion={a.data.resumen}>
+  <article class="articulo">
+    <header>
+      <span class="meta">{a.data.seccion ? `${a.data.seccion}, ` : ''}{fecha}</span>
+      <h1>{a.data.titulo}</h1>
+      {a.data.resumen && <p class="entradilla">{a.data.resumen}</p>}
+    </header>
+    {a.data.portada && <img class="portada" src={a.data.portada} alt="" />}
+    <div class="texto"><Content /></div>
+  </article>
+</Base>

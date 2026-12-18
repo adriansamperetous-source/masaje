@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Tarjeta from '../components/Tarjeta.astro';
+const todos = (await getCollection('articulos')).sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
+const ultimos = todos.slice(0, 3);
+const resto = todos.slice(3);
+---
+<Base>
+  {todos.length === 0 && <p class="vacio">Aún no hay artículos. Añade el primero en src/content/articulos.</p>}
+  <section class="rejilla destacados">{ultimos.map((a) => <Tarjeta a={a} grande />)}</section>
+  {resto.length > 0 && <section class="rejilla resto">{resto.map((a) => <Tarjeta a={a} />)}</section>}
+</Base>

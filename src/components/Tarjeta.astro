@@ -1,0 +1,12 @@
+---
+const { a, grande = false } = Astro.props;
+const fecha = a.data.fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<a class={`tarjeta ${grande ? 'grande' : ''}`} href={`/articulos/${a.id}/`}>
+  <div class="img">
+    {a.data.portada ? <img src={a.data.portada} alt="" loading="lazy" /> : <span>{a.data.titulo}</span>}
+  </div>
+  <h2>{a.data.titulo}</h2>
+  {a.data.resumen && <p>{a.data.resumen}</p>}
+  <span class="meta">{a.data.seccion ? `${a.data.seccion}, ` : ''}{fecha}</span>
+</a>

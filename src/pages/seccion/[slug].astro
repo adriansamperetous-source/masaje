@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Tarjeta from '../../components/Tarjeta.astro';
+import { SECCIONES, slug } from '../../config';
+export async function getStaticPaths() {
+  const todos = (await getCollection('articulos')).sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
+  return SECCIONES.map((s) => ({
+    params: { slug: slug(s) },
+    props: { nombre: s, lista: todos.filter((a) => a.data.seccion && slug(a.data.seccion) === slug(s)) },
+  }));
+}
+const { nombre, lista } = Astro.props;
+---
+<Base titulo={nombre}>
+  {lista.length === 0 && <p class="vacio">Aún no hay artículos en esta sección.</p>}
+  <section class="rejilla">{lista.map((a) => <Tarjeta a={a} />)}</section>
+</Base>
