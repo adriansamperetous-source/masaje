@@ -1,6 +1,6 @@
 // Cambia aquí el nombre de la web y, cuando quieras, añade secciones.
 export const SITIO = {
-  nombre: 'Masaje',
+  nombre: 'masaje',
   descripcion: 'Artículos con texto, fotos y vídeo.',
 };
 
